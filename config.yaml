@@ -1,0 +1,43 @@
+# ClickMutator configuration
+repo:
+  url: https://github.com/pallets/click
+  # Pinned baseline. `clone` refuses to continue if HEAD does not resolve to this SHA.
+  commit: 08b803cf32ceb2ae6a772c62d5da42757a897d44
+  cache_dir: .cache/click          # bare-ish clone reused across runs
+  worktree_dir: .cache/worktrees   # clean worktrees created per mutation
+
+target_modules:
+  - src/click/core.py
+  - src/click/types.py
+  - src/click/parser.py
+  - src/click/decorators.py
+
+generation:
+  seed: 1337
+  count: 10
+  # How many tasks of each difficulty to build (sum should equal `count`).
+  difficulty_mix: {easy: 4, medium: 4, hard: 2}
+  output_dir: generated_tasks
+  author_name: "Chiranjeevi Chiranth L"
+  # Upstream click test files are appended to test.sh only if they pass on the baseline.
+  include_regression_tests: true
+
+llm:
+  # auto | rule | gemini | anthropic | ollama
+  # auto = GEMINI_API_KEY -> ANTHROPIC_API_KEY -> local Ollama -> deterministic rule templates
+  provider: auto
+  gemini_model: gemini-2.5-flash
+  anthropic_model: claude-sonnet-4-5
+  ollama_model: qwen2.5-coder
+  ollama_url: http://localhost:11434
+  timeout_sec: 120
+  # When true, an LLM may write instruction/tests for mutation sites that have no catalog entry.
+  # Every task is still gated by the dual-gate verifier, so bad LLM output is quarantined.
+  llm_extra_sites: false
+
+harbor:
+  version: "0.25.x"
+  # auto = real `harbor run` when Docker + harbor CLI exist, otherwise the local sandbox backend
+  backend: auto
+  jobs_dir: .cache/harbor_jobs
+  timeout_sec: 1800

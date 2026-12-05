@@ -1,0 +1,18 @@
+schema_version = "1.4"
+
+[metadata]
+author_name = "Chiranjeevi Chiranth L"
+difficulty = "hard"
+category = "bug-fixing"
+tags = ["python", "cli", "click", "parser", "types", "coupled"]
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048

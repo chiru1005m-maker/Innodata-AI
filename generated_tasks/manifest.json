@@ -1,0 +1,427 @@
+{
+  "repo": "https://github.com/pallets/click",
+  "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "seed": 1337,
+  "attempts": [
+    {
+      "site_key": "range-upper-inclusive",
+      "difficulty": "easy",
+      "operators": [
+        "flag_flip"
+      ],
+      "files": [
+        "src/click/types.py"
+      ],
+      "mutations": [
+        "default 'max_open=False' -> 'max_open=True' in _NumberRangeBase.__init__"
+      ],
+      "synthesized": true,
+      "status": "verified",
+      "patch_stats": {
+        "files": 1,
+        "added": 1,
+        "removed": 1
+      },
+      "task_id": "click-range-upper-inclusive-021560aa",
+      "title": "The upper bound of a numeric range is rejected",
+      "source": "rule",
+      "notes": [],
+      "regression_tests": [],
+      "gen_sec": 13.120636999956332,
+      "gate": {
+        "task_id": "click-range-upper-inclusive-021560aa",
+        "backend": "harbor",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_sec": 66.25186600000598,
+        "oracle_sec": 77.90277559997048,
+        "passed": true,
+        "reason": "dual gate passed",
+        "details": {}
+      }
+    },
+    {
+      "site_key": "range-lower-inclusive",
+      "difficulty": "easy",
+      "operators": [
+        "flag_flip"
+      ],
+      "files": [
+        "src/click/types.py"
+      ],
+      "mutations": [
+        "default 'min_open=False' -> 'min_open=True' in _NumberRangeBase.__init__"
+      ],
+      "synthesized": true,
+      "status": "verified",
+      "patch_stats": {
+        "files": 1,
+        "added": 1,
+        "removed": 1
+      },
+      "task_id": "click-range-lower-inclusive-b13ad402",
+      "title": "The lower bound of a numeric range is rejected",
+      "source": "rule",
+      "notes": [],
+      "regression_tests": [],
+      "gen_sec": 10.91835719998926,
+      "gate": {
+        "task_id": "click-range-lower-inclusive-b13ad402",
+        "backend": "harbor",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_sec": 66.5943090999499,
+        "oracle_sec": 75.3887619000161,
+        "passed": true,
+        "reason": "dual gate passed",
+        "details": {}
+      }
+    },
+    {
+      "site_key": "choice-case",
+      "difficulty": "easy",
+      "operators": [
+        "flag_flip"
+      ],
+      "files": [
+        "src/click/types.py"
+      ],
+      "mutations": [
+        "default 'case_sensitive=True' -> 'case_sensitive=False' in Choice.__init__"
+      ],
+      "synthesized": true,
+      "status": "verified",
+      "patch_stats": {
+        "files": 1,
+        "added": 1,
+        "removed": 1
+      },
+      "task_id": "click-choice-case-d91560bc",
+      "title": "Choice options match case-insensitively without being asked to",
+      "source": "rule",
+      "notes": [],
+      "regression_tests": [],
+      "gen_sec": 10.179794499999844,
+      "gate": {
+        "task_id": "click-choice-case-d91560bc",
+        "backend": "harbor",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_sec": 95.12684559996706,
+        "oracle_sec": 71.15745140006766,
+        "passed": true,
+        "reason": "dual gate passed",
+        "details": {}
+      }
+    },
+    {
+      "site_key": "extra-args",
+      "difficulty": "easy",
+      "operators": [
+        "flag_flip"
+      ],
+      "files": [
+        "src/click/core.py"
+      ],
+      "mutations": [
+        "assign 'allow_extra_args=False' -> 'allow_extra_args=True' in Command"
+      ],
+      "synthesized": true,
+      "status": "verified",
+      "patch_stats": {
+        "files": 1,
+        "added": 1,
+        "removed": 1
+      },
+      "task_id": "click-extra-args-93e3136c",
+      "title": "Surplus positional arguments are no longer reported",
+      "source": "rule",
+      "notes": [],
+      "regression_tests": [
+        "tests/test_commands.py",
+        "tests/test_arguments.py"
+      ],
+      "gen_sec": 16.170284799998626,
+      "gate": {
+        "task_id": "click-extra-args-93e3136c",
+        "backend": "harbor",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_sec": 110.06118910002988,
+        "oracle_sec": 76.51424150005914,
+        "passed": true,
+        "reason": "dual gate passed",
+        "details": {}
+      }
+    },
+    {
+      "site_key": "last-option-value",
+      "difficulty": "medium",
+      "operators": [
+        "boundary_inversion"
+      ],
+      "files": [
+        "src/click/parser.py"
+      ],
+      "mutations": [
+        "comparison '<' -> '<=' in _OptionParser._get_value_from_state"
+      ],
+      "synthesized": true,
+      "status": "verified",
+      "patch_stats": {
+        "files": 1,
+        "added": 1,
+        "removed": 1
+      },
+      "task_id": "click-last-option-value-6f4d8ad8",
+      "title": "An option's value is missing when it is the final token",
+      "source": "rule",
+      "notes": [],
+      "regression_tests": [
+        "tests/test_options.py",
+        "tests/test_parser.py"
+      ],
+      "gen_sec": 16.93016670003999,
+      "gate": {
+        "task_id": "click-last-option-value-6f4d8ad8",
+        "backend": "harbor",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_sec": 75.40766730008181,
+        "oracle_sec": 73.34148550010286,
+        "passed": true,
+        "reason": "dual gate passed",
+        "details": {}
+      }
+    },
+    {
+      "site_key": "tuple-conversion",
+      "difficulty": "medium",
+      "operators": [
+        "state_omission"
+      ],
+      "files": [
+        "src/click/types.py"
+      ],
+      "mutations": [
+        "return raw 'value' instead of processed value in Tuple.convert"
+      ],
+      "synthesized": true,
+      "status": "verified",
+      "patch_stats": {
+        "files": 1,
+        "added": 1,
+        "removed": 3
+      },
+      "task_id": "click-tuple-conversion-f349a085",
+      "title": "Composite (tuple) parameter types are not converted",
+      "source": "rule",
+      "notes": [],
+      "regression_tests": [
+        "tests/test_options.py"
+      ],
+      "gen_sec": 9.938878100016154,
+      "gate": {
+        "task_id": "click-tuple-conversion-f349a085",
+        "backend": "harbor",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_sec": 74.91039850004017,
+        "oracle_sec": 74.50084310001694,
+        "passed": true,
+        "reason": "dual gate passed",
+        "details": {}
+      }
+    },
+    {
+      "site_key": "lone-dash-argument",
+      "difficulty": "medium",
+      "operators": [
+        "boundary_inversion"
+      ],
+      "files": [
+        "src/click/parser.py"
+      ],
+      "mutations": [
+        "comparison '>' -> '>=' in _OptionParser._process_args_for_options"
+      ],
+      "synthesized": true,
+      "status": "verified",
+      "patch_stats": {
+        "files": 1,
+        "added": 1,
+        "removed": 1
+      },
+      "task_id": "click-lone-dash-argument-407aacf9",
+      "title": "A single dash can no longer be used as a positional value",
+      "source": "rule",
+      "notes": [],
+      "regression_tests": [
+        "tests/test_parser.py",
+        "tests/test_arguments.py"
+      ],
+      "gen_sec": 16.246127699967474,
+      "gate": {
+        "task_id": "click-lone-dash-argument-407aacf9",
+        "backend": "harbor",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_sec": 98.08057580003515,
+        "oracle_sec": 81.42079100001138,
+        "passed": true,
+        "reason": "dual gate passed",
+        "details": {}
+      }
+    },
+    {
+      "site_key": "pass-decorator",
+      "difficulty": "medium",
+      "operators": [
+        "default_short_circuit"
+      ],
+      "files": [
+        "src/click/decorators.py"
+      ],
+      "mutations": [
+        "'is None' -> 'is not None' in make_pass_decorator.decorator.new_func"
+      ],
+      "synthesized": true,
+      "status": "verified",
+      "patch_stats": {
+        "files": 1,
+        "added": 1,
+        "removed": 1
+      },
+      "task_id": "click-pass-decorator-e92132fb",
+      "title": "Custom pass-object decorators refuse to hand over the context object",
+      "source": "rule",
+      "notes": [],
+      "regression_tests": [
+        "tests/test_context.py",
+        "tests/test_basic.py"
+      ],
+      "gen_sec": 22.406751499976963,
+      "gate": {
+        "task_id": "click-pass-decorator-e92132fb",
+        "backend": "harbor",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_sec": 122.40936940000392,
+        "oracle_sec": 74.84817789995577,
+        "passed": true,
+        "reason": "dual gate passed",
+        "details": {}
+      }
+    },
+    {
+      "site_key": "coupled:ensure-object",
+      "difficulty": "hard",
+      "operators": [
+        "coupled",
+        "default_short_circuit"
+      ],
+      "files": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "mutations": [
+        "'is None' -> 'is not None' in make_pass_decorator.decorator.new_func",
+        "'is None' -> 'is not None' in Context.ensure_object"
+      ],
+      "synthesized": true,
+      "status": "verified",
+      "patch_stats": {
+        "files": 2,
+        "added": 2,
+        "removed": 2
+      },
+      "task_id": "click-coupled-ensure-object-e92132fb",
+      "title": "Shared state objects are not created or reused by pass-object decorators",
+      "source": "rule",
+      "notes": [],
+      "regression_tests": [
+        "tests/test_context.py",
+        "tests/test_basic.py"
+      ],
+      "component_necessity": true,
+      "gen_sec": 97.8934534,
+      "gate": {
+        "task_id": "click-coupled-ensure-object-e92132fb",
+        "backend": "harbor",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_sec": 64.66869740001857,
+        "oracle_sec": 71.04975319991354,
+        "passed": true,
+        "reason": "dual gate passed",
+        "details": {}
+      }
+    },
+    {
+      "site_key": "coupled:tuple-option",
+      "difficulty": "hard",
+      "operators": [
+        "boundary_inversion",
+        "coupled",
+        "state_omission"
+      ],
+      "files": [
+        "src/click/parser.py",
+        "src/click/types.py"
+      ],
+      "mutations": [
+        "comparison '<' -> '<=' in _OptionParser._get_value_from_state",
+        "return raw 'value' instead of processed value in Tuple.convert"
+      ],
+      "synthesized": true,
+      "status": "verified",
+      "patch_stats": {
+        "files": 2,
+        "added": 2,
+        "removed": 4
+      },
+      "task_id": "click-coupled-tuple-option-6f4d8ad8",
+      "title": "Multi-value typed options misbehave when they end the command line",
+      "source": "rule",
+      "notes": [],
+      "regression_tests": [
+        "tests/test_options.py"
+      ],
+      "component_necessity": true,
+      "gen_sec": 424.99718469998334,
+      "gate": {
+        "task_id": "click-coupled-tuple-option-6f4d8ad8",
+        "backend": "harbor",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_sec": 96.77560349996202,
+        "oracle_sec": 75.67313180002384,
+        "passed": true,
+        "reason": "dual gate passed",
+        "details": {}
+      }
+    }
+  ],
+  "backend": "harbor",
+  "harbor_version": "0.25.x",
+  "tool_version": "0.1.0",
+  "candidates": {
+    "total": 193,
+    "by_operator": {
+      "flag_flip": 27,
+      "default_short_circuit": 46,
+      "boundary_inversion": 58,
+      "exception_guard": 17,
+      "state_omission": 45
+    },
+    "by_file": {
+      "src/click/core.py": 113,
+      "src/click/types.py": 46,
+      "src/click/parser.py": 31,
+      "src/click/decorators.py": 3
+    }
+  },
+  "llm_provider": "rule",
+  "gen_wall_sec": 1110.3045631999848,
+  "wall_sec": 2733.1230184999295
+}
