@@ -12,7 +12,10 @@ import shutil
 import sys
 import tempfile
 import threading
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
 import zipfile
 from pathlib import Path
 
