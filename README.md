@@ -1,3 +1,13 @@
+---
+title: ClickMutator Task Factory
+emoji: 🚀
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # ClickMutator
 
 Automated coding-task factory for the **Innodata AI Hackathon (Track 1: Coding Task Factory)**. ClickMutator clones `pallets/click` at a pinned commit (`08b803cf32ceb2ae6a772c62d5da42757a897d44`), enumerates AST-validated semantic mutations across core modules, synthesizes strict **Harbor v0.25.x** task packages with anti-leakage guards, and gates every task through real Docker-backed Harbor dual-gate verification (`nop` = `0.0`, `oracle` = `1.0`).
