@@ -417,7 +417,7 @@ def _canonical(text: str) -> str:
     return ast.dump(ast.parse(text))
 
 
-def validate_edit(text: str, cand: Candidate) -> bool:
+def validate_edit(text: str, cand: Candidate, _old_dump: str | None = None) -> bool:
     """Parse/unparse cleanly AND change exactly what the candidate claims."""
     raw = text.encode("utf-8")
     new_raw = _apply_spans(raw, [(cand.start, cand.end, cand.replacement)])
@@ -425,11 +425,11 @@ def validate_edit(text: str, cand: Candidate) -> bool:
         new_text = new_raw.decode("utf-8")
         new_tree = ast.parse(new_text)
         ast.unparse(new_tree)
-        old_tree = ast.parse(text)
+        old_dump = _old_dump if _old_dump is not None else ast.dump(ast.parse(text))
     except (SyntaxError, UnicodeDecodeError, ValueError):
         return False
     # The mutated tree must differ from the baseline (semantic change, not a no-op).
-    return ast.dump(new_tree) != ast.dump(old_tree)
+    return ast.dump(new_tree) != old_dump
 
 
 def enumerate_candidates(
@@ -437,6 +437,7 @@ def enumerate_candidates(
 ) -> list[Candidate]:
     """All validated candidates for one file, in deterministic source order."""
     tree = ast.parse(text)
+    old_dump = ast.dump(tree)
     src = _Source(text)
     result: list[Candidate] = []
     seen: set[tuple[int, int, str]] = set()
@@ -447,7 +448,7 @@ def enumerate_candidates(
             if key in seen:
                 continue
             seen.add(key)
-            if not validate_edit(text, cand):
+            if not validate_edit(text, cand, _old_dump=old_dump):
                 continue
             cand.ordinal = counts.get(cand.qualname, 0)
             counts[cand.qualname] = cand.ordinal + 1
